@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aryun Gupta — Data Scientist & ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 4rem;
+      align-items: center;
+      padding: 100px 2.5rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: up .5s .1s forwards;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 7vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      opacity: 0;
+      animation: up .5s .18s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text-2);
+      max-width: 500px;
+      margin-bottom: 1.75rem;
+      line-height: 1.75;
+      opacity: 0;
+      animation: up .5s .26s forwards;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: up .5s .34s forwards;
+    }
+
+    .hero-pills span {
+      padding: 4px 13px;
+      border: 0.5px solid var(--border-2);
+      border-radius: 20px;
+      font-size: .78rem;
+      color: var(--text-3);
+      background: var(--bg-2);
+      transition: border-color .2s, color .2s;
+    }
+
+    .hero-pills span:hover {
+      border-color: var(--amber);
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      opacity: 0;
+      animation: up .5s .42s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      animation: up .5s .5s forwards;
+    }
+
+    .stat-card {
+      background: var(--bg-2);
+      border: 0.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color .2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--amber-bd);
+    }
+
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-val em {
+      font-style: normal;
+      color: var(--amber);
+      font-size: 1.4rem;
+    }
+
+    .stat-lbl {
+      font-size: .7rem;
+      color: var(--text-3);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 90px;
+      }
+
+      .hero-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .stat-card {
+        flex: 1;
+        min-width: 140px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 80px 1.25rem 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo"></a>
+    <!-- <a href="index.html" class="nav-logo">Aryun Gupta</a> -->
+    <div class="nav-links">
+      <a href="#about" class="active">About</a>
+      <a href="#experience">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-avail">
+      <span class="avail-dot"></span>Open to Roles
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Data Scientist &amp; ML Engineer · Phoenix, AZ</p>
+      <h1 class="hero-name">Aryun<br><em>Gupta</em></h1>
+      <p class="hero-bio">I build end-to-end Machine Learning pipelines, predictive models, and data systems that work
+        in production,
+        all the way from sentiment-driven trading algorithms to healthcare data infrastructure.</p>
+      <div class="hero-pills">
+        <span>Python</span><span>PyTorch</span><span>FastAPI</span>
+        <span>PostgreSQL</span><span>Salesforce Health Cloud</span>
+        <span>Apache Spark</span><span>React</span><span>Docker</span>
+      </div>
+      <div class="hero-actions">
+        <a href="projects.html" class="btn-fill">View Projects</a>
+        <a href="#experience" class="btn-outline">Experience</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-val">3<em>/3</em></span>
+        <span class="stat-lbl">2025 correct playoff picks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">40<em>%</em></span>
+        <span class="stat-lbl">ML latency reduction</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">63<em>k+</em></span>
+        <span class="stat-lbl">residents impacted</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">3.5</span>
+        <span class="stat-lbl">GPA · MS &amp; BS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3>ML &amp; Data Science</h3>
+        <p>Python, R, XGBoost, TensorFlow, PyTorch, Keras, Hugging Face Transformers, Scikit-learn, Tableau, Plotly,
+          Matplotlib, JMP, Minitab</p>
+      </div>
+      <div class="skill-block">
+        <h3>Databases &amp; Cloud</h3>
+        <p>PostgreSQL, MySQL, MongoDB, Neo4j, Redis, AWS, Azure DevOps, Docker, Kubernetes</p>
+      </div>
+      <div class="skill-block">
+        <h3>Big Data &amp; Frameworks</h3>
+        <p>Apache Spark, Kafka, Hadoop, FastAPI, SparkSQL, React, JavaScript</p>
+      </div>
+      <div class="skill-block">
+        <h3>Platforms</h3>
+        <p>Salesforce Health Cloud, Apex, SOQL, Java, Scala, Julia, Linux (Fedora, RHEL)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-label">Experience</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <span class="tl-date">May 2025 — present</span>
+          <span class="tl-now">current</span>
+        </div>
+        <div class="tl-right">
+          <h3>Machine Learning Engineer</h3>
+          <p class="tl-company">Fintech Startup · Remote</p>
+          <ul>
+            <li>Architected end-to-end ML pipeline for time-series forecasting and sentiment analysis using FastAPI and
+              Docker, resulting in a <strong>40% reduction</strong> in model inference latency.</li>
+            <li>Fine-tuned Hugging Face Transformers (DistilBERT, T5) on unstructured news data; integrated sentiment
+              into core trading algorithm, improving prediction accuracy by <strong>12%</strong>.</li>
+            <li>Designed walk-forward validation framework achieving <strong>&gt;55% win rates</strong> and up to 400%
+              returns; while preventing overfitting prior to live deployment.</li>
+            <li>Implemented the Triple Barrier Labelling & dynamic trade sizing to cap max drawdowns on volatile stocks,
+              improving capital preservation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <span class="tl-date">2025 — present</span>
+          <span class="tl-now">current</span>
+        </div>
+        <div class="tl-right">
+          <h3>Healthcare QA &amp; Data Engineer</h3>
+          <p class="tl-company">Velmeni AI · Phoenix, AZ</p>
+          <ul>
+            <li>Diagnosed and resolved a critical Salesforce Health Cloud Apex batch job bug causing all research study
+              candidates to reprocess on every run.</li>
+            <li>Traced multi-layer trigger chain to verify correct candidate flagging across research study enrollments.
+            </li>
+            <li>Conducted end-to-end QA on patient-facing portal; building new features with PostgreSQL, React, and
+              Azure DevOps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <span class="tl-date">Aug 2023 — Aug 2024</span>
+        </div>
+        <div class="tl-right">
+          <h3>Data Analyst</h3>
+          <p class="tl-company">BDS Education · Remote</p>
+          <ul>
+            <li>Conducted data-driven evaluations of marketing performance using Tableau and NumPy — reduced customer
+              acquisition costs and <strong>doubled new customer signups</strong> by year end.</li>
+            <li>Applied statistical analysis and A/B testing frameworks to assess campaign effectiveness.</li>
+            <li>Coordinated across departments to streamline data processes and improve on-time delivery of critical
+              initiatives through workflow optimization.</li>
+            <li>Revamped product and content delivery systems; achieved <strong>25% increase</strong> in customer
+              satisfaction and 15% reduction in delivery times.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="edu-row">
+      <div class="edu-item">
+        <span class="edu-deg">MS, Data Science &amp; Engineering</span>
+        <span class="edu-school">Arizona State University · May 2025 · GPA 3.5</span>
+      </div>
+      <div class="edu-divider"></div>
+      <div class="edu-item">
+        <span class="edu-deg">BS, Computer Science</span>
+        <span class="edu-school">University of Massachusetts, Amherst · May 2023 · GPA 3.5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS TEASER -->
+  <section class="section" id="projects-teaser">
+    <div class="section-label">Projects</div>
+    <div class="pt-wrap">
+      <div class="pt-text">
+        <h2 class="pt-heading">See my work<br><em>in action.</em></h2>
+        <p class="pt-sub">A collection of my personal projects with interactive demos and detailed writeups.</p>
+        <a href="projects.html" class="btn-fill" style="display:inline-block;margin-top:1.5rem">View All Projects</a>
+      </div>
+      <div class="pt-cards">
+        <a href="projects.html" class="pt-card">
+          <span class="pt-tag">Featured &middot; ML</span>
+          <span class="pt-title">NFL Game Prediction</span>
+          <span class="pt-stat">3/3 correct 2025 picks</span>
+        </a>
+        <a href="projects.html" class="pt-card">
+          <span class="pt-tag">Analytics &middot; Sports</span>
+          <span class="pt-title">NBA Player Analysis</span>
+          <span class="pt-stat">Hali vs SGA &middot; Finals breakdown</span>
+        </a>
+        <a href="projects.html" class="pt-card">
+          <span class="pt-tag">Geospatial &middot; Policy</span>
+          <span class="pt-title">Carbon Emissions</span>
+          <span class="pt-stat">63,000+ residents impacted</span>
+        </a>
+        <a href="projects.html" class="pt-card">
+          <span class="pt-tag">Big Data &middot; SparkSQL</span>
+          <span class="pt-title">Urban Mobility</span>
+          <span class="pt-stat">Hotspot analysis at scale</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="contact-heading">Let's build<br><em>something.</em></h2>
+    <p class="contact-sub">Open to Machine Learning, Data Science, and related roles in tech and analytics.</p>
+    <div class="contact-links">
+      <a href="mailto:work.aryun@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/aryun-gupta" target="_blank">LinkedIn</a>
+      <a href="https://github.com/AryunGupta" target="_blank">GitHub</a>
+    </div>
+  </section>
+
+  <!-- <footer class="footer">
+    Built with FastAPI + vanilla JS &middot; Model trained on nfl-data-py &middot; 1999-2024
+  </footer> -->
+
+  <style>
+    .pt-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .pt-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: .75rem;
+    }
+
+    .pt-heading em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .pt-sub {
+      font-size: .95rem;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 400px;
+    }
+
+    .pt-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pt-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--bg-2);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+
+    .pt-card:hover {
+      border-color: var(--amber-bd);
+      background: var(--bg-3);
+    }
+
+    .pt-tag {
+      font-size: .65rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .pt-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .pt-stat {
+      font-size: .75rem;
+      color: var(--text-3);
+    }
+
+    @media(max-width:800px) {
+      .pt-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:480px) {
+      .pt-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script>
+    const _navMap = {
+      'about': '.nav-links a[href="#about"]',
+      'experience': '.nav-links a[href="#experience"]',
+      'projects-teaser': '.nav-links a[href="projects.html"]',
+      'contact': '.nav-links a[href="#contact"]'
+    };
+    const _sectionIds = ['contact', 'projects-teaser', 'experience', 'about'];
+
+    function updateNav() {
+      const scrollY = window.scrollY + 80;
+      let active = 'about';
+      for (const id of _sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) {
+          active = id;
+          break;
+        }
+      }
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const target = document.querySelector(_navMap[active]);
+      if (target) target.classList.add('active');
+    }
+
+    window.addEventListener('scroll', updateNav, {
+      passive: true
+    });
+    updateNav();
+  </script>
+</body>
+
+</html>

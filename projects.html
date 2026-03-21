@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Aryun Gupta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.projects-hero {
+  padding: 120px 2.5rem 3rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.projects-hero h1 {
+  font-family: var(--serif); font-size: clamp(2.5rem,6vw,4.5rem);
+  font-weight: 400; line-height: 1.05; margin-bottom: .75rem;
+}
+.projects-hero h1 em { font-style: italic; color: var(--amber); }
+.projects-hero p { font-size: 1rem; color: var(--text-2); max-width: 520px; }
+
+.projects-grid {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 2.5rem 6rem;
+  display: flex; flex-direction: column;
+  border-top: 0.5px solid var(--border);
+}
+
+/* ── PROJECT CARD ── */
+.project-card {
+  background: var(--bg);
+  border-bottom: none;
+  transition: background .2s;
+}
+.project-card.open { background: var(--bg-2); }
+
+.card-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 2rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s;
+}
+.card-header:hover { background: rgba(255,255,255,.02); }
+
+.card-meta { display: flex; flex-direction: column; gap: .5rem; }
+.card-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+.card-tag {
+  padding: 2px 9px; font-size: .68rem; border-radius: 20px;
+  border: 0.5px solid var(--border-2); color: var(--text-3);
+  background: var(--bg-3);
+}
+.card-tag.amber { border-color: var(--amber-bd); color: var(--amber); background: var(--amber-bg); }
+.card-title {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--text);
+}
+.card-desc { font-size: .9rem; color: var(--text-2); max-width: 600px; line-height: 1.6; }
+.card-date { font-size: .75rem; color: var(--text-4); }
+
+.card-right { display: flex; align-items: center; gap: 1.5rem; }
+.card-chevron {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 0.5px solid var(--border-2);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .3s, border-color .2s, background .2s;
+  flex-shrink: 0;
+}
+.card-chevron svg { transition: transform .3s; }
+.project-card.open .card-chevron { border-color: var(--amber-bd); background: var(--amber-bg); }
+.project-card.open .card-chevron svg { transform: rotate(180deg); }
+
+/* ── CARD DETAIL ── */
+.card-detail {
+  max-height: 0; overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1);
+}
+.project-card.open .card-detail { max-height: 4000px; }
+.card-detail-inner { padding: 0 2rem 2.5rem; }
+.detail-divider { height: 0.5px; background: var(--border); margin-bottom: 2rem; }
+
+/* stat chips in card */
+.detail-stats {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem;
+}
+.ds-chip {
+  padding: .6rem 1rem; background: var(--bg-3);
+  border: 0.5px solid var(--border); border-radius: 8px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ds-chip-val { font-family: var(--serif); font-size: 1.4rem; color: var(--text); line-height: 1; }
+.ds-chip-val.a { color: var(--amber); }
+.ds-chip-lbl { font-size: .66rem; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
+
+.detail-body { font-size: .9rem; color: var(--text-2); line-height: 1.75; margin-bottom: 1.5rem; }
+.detail-body p { margin-bottom: .85rem; }
+.detail-body strong { color: var(--text); font-weight: 500; }
+
+.detail-findings {
+  background: var(--bg-3); border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.detail-findings h4 {
+  font-family: var(--serif); font-size: .95rem; font-weight: 400;
+  color: var(--text-2); margin-bottom: .75rem;
+}
+.detail-findings ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.detail-findings ul li {
+  font-size: .85rem; color: var(--text-2);
+  padding-left: .9rem; border-left: 1.5px solid var(--border-2);
+}
+.detail-findings ul li strong { color: var(--text); font-weight: 500; }
+
+.detail-tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1.5rem; }
+.detail-tech span {
+  padding: 3px 11px; font-size: .75rem;
+  border: 0.5px solid var(--border-2); border-radius: 5px; color: var(--text-3);
+}
+
+.placeholder-note {
+  background: var(--amber-bg); border: 0.5px solid var(--amber-bd);
+  border-radius: 8px; padding: 1rem 1.25rem;
+  font-size: .85rem; color: var(--amber); margin-bottom: 1.5rem;
+}
+.proj-img-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 1.5rem;
+}
+.proj-img-block { display: flex; flex-direction: column; gap: 7px; }
+.proj-img-block.full { grid-column: 1 / -1; }
+.proj-img-block img {
+  width: 100%; border-radius: 8px;
+  border: 0.5px solid var(--border); display: block;
+}
+.proj-img-cap { font-size: .75rem; color: var(--text-4); line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .projects-hero { padding: 100px 1.25rem 2.5rem; }
+  .projects-grid { padding: 0 0 4rem; }
+  .card-header { padding: 1.5rem 1.25rem; }
+  .card-detail-inner { padding: 0 1.25rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"></a>
+  <!-- <a href="index.html" class="nav-logo">Aryun Gupta</a> -->
+  <div class="nav-links">
+    <a href="index.html">About</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="nav-avail">
+    <span class="avail-dot"></span>Open to Roles
+  </div>
+</nav>
+
+<div class="projects-hero">
+  <div class="section-label">Work</div>
+  <h1>Personal<br><em>Projects</em></h1>
+  <p>A collection of data science, ML, and analytics projects — click any card to explore details and interactive demos.</p>
+</div>
+
+<div class="projects-grid">
+
+  <!-- ── NFL PROJECT ── -->
+  <div class="project-card" id="card-nfl">
+    <div class="card-header" onclick="toggle('nfl')">
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="card-tag amber">Featured</span>
+          <span class="card-tag">Machine Learning</span>
+          <span class="card-tag">Random Forest</span>
+          <span class="card-tag">LSTM</span>
+          <span class="card-tag">Interactive</span>
+        </div>
+        <h2 class="card-title">NFL Game Prediction Model</h2>
+        <p class="card-desc">Random Forest and RNN models trained on 6,990 games to predict NFL outcomes. Correctly predicted all 2025 Conference Finals and the Super Bowl — documented on GitHub before kickoff.</p>
+        <span class="card-date">Jan 2025 — present</span>
+      </div>
+      <div class="card-right">
+        <div class="card-chevron">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 5l4 4 4-4" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card-detail">
+      <div class="card-detail-inner">
+        <div class="detail-divider"></div>
+
+        <div class="dash-metrics">
+          <div class="dash-metric hi"><span class="dm-val">3/3</span><span class="dm-lbl">2025 correct picks</span></div>
+          <div class="dash-metric"><span class="dm-val">97.6%</span><span class="dm-lbl">test accuracy</span></div>
+          <div class="dash-metric"><span class="dm-val">6,990</span><span class="dm-lbl">games trained</span></div>
+          <div class="dash-metric"><span class="dm-val">26</span><span class="dm-lbl">NFL seasons</span></div>
+        </div>
+
+        <div class="detail-body">
+          <p>I built this project to predict NFL game outcomes using over 35 years of open-source data with 40+ attributes. The attributes were a mix of categorical and numerical features that required careful preprocessing. Models built include Random Forests, XGBoost, Neural Networks, Bayesian Networks, and regression models, each evaluated for suitability to this specific classification task.</p>
+          <p>The core data challenge: missing values were imputed using linear interpolation (e.g. for venue temperature) rather than dropping rows, preserving valuable historical signal. Categorical variables were one-hot encoded; the target (result: home win, away win, OT) was label encoded. Redundant columns like duplicate QB identifiers were dropped to reduce noise.</p>
+          <p>The prediction function takes real pre-game conditions like team matchup, game type, surface, weather forecast, and more,
+             and outputs a score differential. Positive means home team wins, negative means away team wins. For the
+            Super Bowl, PHI was treated as the home team based on the official scoreboard ordering (KC–PHI).</p>
+            <!-- <a href="https://colab.research.google.com/drive/1hb96SEbjCyGPNlgWr6mr98IDiH1qmTz0?usp=sharing" target="_blank" style="color:var(--amber);text-decoration:none;border-bottom:0.5px solid var(--amber-bd)">View full notebook on Google Colab</a>.</p> -->
+        </div>
+
+        <div class="detail-findings">
+          <h4>Results &amp; model comparison</h4>
+          <ul>
+            <li>Random Forest was the <strong>best overall model</strong> — peak 71% accuracy on win prediction, most robust in practice</li>
+            <li>Neural Network achieved <strong>precision of 0.8</strong> but lower recall; less reliable than RF in playoff conditions</li>
+            <li>After updating with conference finals data, both models converged on <strong>Eagles to win the Super Bowl</strong></li>
+            <li>Naive Bayes and other models were intentionally included to demonstrate the cost of poor model selection</li>
+            <li>Weather attributes (temp, wind), location, and game type all improved Random Forest performance meaningfully</li>
+          </ul>
+        </div>
+
+        <!-- VERIFIED PREDICTIONS -->
+        <div class="dash-block">
+          <div class="dash-block-title">Verified predictions — timestamped on GitHub before kickoff</div>
+          <div class="pred-table">
+            <div class="pt-head">
+              <span>Date</span><span>Matchup</span><span>Predicted</span><span>Actual</span><span>Model</span><span>Result</span>
+            </div>
+            <div class="pt-row">
+              <span>Jan 19, 2025</span>
+              <span>WAS @ PHI — Conf. Finals</span>
+              <span class="pick">PHI wins</span>
+              <span>PHI wins</span>
+              <span><span class="mbadge">Random Forest</span></span>
+              <span><span class="rbadge">✓ correct</span></span>
+            </div>
+            <div class="pt-row">
+              <span>Jan 19, 2025</span>
+              <span>BUF @ KC — Conf. Finals</span>
+              <span class="pick">KC wins</span>
+              <span>KC wins</span>
+              <span><span class="mbadge">Random Forest</span></span>
+              <span><span class="rbadge">✓ correct</span></span>
+            </div>
+            <div class="pt-row sb">
+              <span>Feb 9, 2025</span>
+              <span>KC @ PHI — <strong>Super Bowl LIX</strong></span>
+              <span class="pick">PHI wins</span>
+              <span>PHI wins</span>
+              <span><span class="mbadge rnn">RNN</span></span>
+              <span><span class="rbadge">✓ correct</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE PREDICTOR -->
+        <div class="dash-block">
+          <div class="dash-block-title">Live game predictor</div>
+          <div class="predictor-grid">
+            <div class="p-form">
+              <div class="fg-2">
+                <div class="fg"><label>Away team</label><select id="away_team" class="sel"></select></div>
+                <div class="fg"><label>Home team</label><select id="home_team" class="sel"></select></div>
+              </div>
+              <div class="fg-3">
+                <div class="fg">
+                  <label>Game type</label>
+                  <select id="game_type" class="sel">
+                    <option value="REG">Regular season</option>
+                    <option value="WC">Wild card</option>
+                    <option value="DIV">Divisional</option>
+                    <option value="CON">Conference finals</option>
+                    <option value="SB">Super Bowl</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Location</label>
+                  <select id="location" class="sel">
+                    <option value="Home">Home</option>
+                    <option value="Neutral">Neutral</option>
+                  </select>
+                </div>
+                <div class="fg"><label>Temp (°F)</label><input type="number" id="temp" value="65" class="inp"></div>
+              </div>
+              <div class="fg-3">
+                <div class="fg">
+                  <label>Roof</label>
+                  <select id="roof" class="sel">
+                    <option value="outdoors">Outdoors</option>
+                    <option value="dome">Dome</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Surface</label>
+                  <select id="surface" class="sel">
+                    <option value="grass">Grass</option>
+                    <option value="fieldturf">FieldTurf</option>
+                    <option value="astroturf">AstroTurf</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Div game?</label>
+                  <select id="div_game" class="sel">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+              </div>
+              <button class="pred-btn" id="pred-btn" onclick="runPrediction()">Run Prediction</button>
+              <p class="api-note" id="api-status">checking API...</p>
+            </div>
+            <div class="p-output" id="p-output">
+              <div class="p-placeholder" id="p-placeholder">Select two teams and run a prediction</div>
+              <div class="p-result" id="p-result">
+                <p class="pr-label">Predicted winner</p>
+                <p class="pr-winner" id="pr-winner">—</p>
+                <div class="pr-bar-labels">
+                  <span id="pr-away-lbl">AWAY</span>
+                  <span id="pr-home-lbl">HOME</span>
+                </div>
+                <div class="pr-bar"><div class="pr-bar-fill" id="pr-bar-fill"></div></div>
+                <div class="pr-pcts">
+                  <span id="pr-away-pct">—</span>
+                  <span id="pr-home-pct">—</span>
+                </div>
+                <p class="pr-note" id="pr-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEAM CHART -->
+        <div class="dash-block">
+          <div class="dash-block-title">Team win rates (2019–2024)</div>
+          <div class="chart-sort">
+            <button class="sort-btn active" onclick="sortTeams('win',this)">By win %</button>
+            <button class="sort-btn" onclick="sortTeams('az',this)">A – Z</button>
+          </div>
+          <div style="position:relative;width:100%;height:820px">
+            <canvas id="teamChart"></canvas>
+          </div>
+        </div>
+
+        <!-- ACC CHART -->
+        <div class="dash-block">
+          <div class="dash-block-title">Model accuracy by season (1999–2024)</div>
+          <div style="position:relative;width:100%;height:240px">
+            <canvas id="accChart"></canvas>
+          </div>
+        </div>
+
+        <div class="detail-tech">
+          <span>Python</span><span>Scikit-learn</span><span>TensorFlow/Keras</span>
+          <span>XGBoost</span><span>Pandas</span><span>NumPy</span>
+          <span>FastAPI</span><span>Chart.js</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NBA PROJECT ── -->
+  <div class="project-card" id="card-nba">
+    <div class="card-header" onclick="toggle('nba')">
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="card-tag">Data Analytics</span>
+          <span class="card-tag">Sports</span>
+          <span class="card-tag">Visualization</span>
+        </div>
+        <h2 class="card-title">NBA Player Performance Analysis</h2>
+        <p class="card-desc">Game-level and series-level player analysis across the 2025 NBA Playoffs. Compared Tyrese
+          Haliburton and Shai Gilgeous-Alexander across key performance indicators with injury and burnout assessment.
+        </p>
+        <span class="card-date">2025</span>
+      </div>
+      <div class="card-right">
+        <div class="card-chevron">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 5l4 4 4-4" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card-detail">
+      <div class="card-detail-inner">
+        <div class="detail-divider"></div>
+        <div class="detail-body">
+          <p>This analysis focused on the 2025 NBA Finals series between Tyrese Haliburton and Shai Gilgeous-Alexander.
+            Using game-by-game playoff logs, I built visualizations with rolling 3-game averages across key performance
+            indicators to track how each player trended through the series.</p>
+          <p>The analysis was extended to include regular season data as a baseline, assessing whether either player
+            showed signs of fatigue or performance drop-off that could signal injury risk heading into the Finals. 
+            <!-- <a href="https://colab.research.google.com/drive/1hb96SEbjCyGPNlgWr6mr98IDiH1qmTz0?usp=sharing" target="_blank" style="color:var(--amber);text-decoration:none;border-bottom:0.5px solid var(--amber-bd)">View full notebook on Google Colab</a>. -->
+            </p>
+        </div>
+
+        <div class="proj-img-grid">
+          <div class="proj-img-block full">
+            <img src="assets/nba-comparison.png" alt="Most recent playoff game comparison">
+            <p class="proj-img-cap">Most recent playoff game comparison across all key stats — SGA led in points,
+              rebounds, and defensive metrics</p>
+          </div>
+          <div class="proj-img-block half">
+            <img src="assets/nba-points.png" alt="Points per game with 3-game rolling average">
+            <p class="proj-img-cap">Points per game with 3-game rolling average — Haliburton's trend declined sharply
+              through the series</p>
+          </div>
+          <div class="proj-img-block half">
+            <img src="assets/nba-rebounds.png" alt="Total rebounds per game">
+            <p class="proj-img-cap">Total rebounds — SGA's rebounding trended upward as the series progressed</p>
+          </div>
+          <div class="proj-img-block half">
+            <img src="assets/nba-steals.png" alt="Steals per game">
+            <p class="proj-img-cap">Steals — SGA peaked at 3 in game 2; both players declined toward the end of the
+              series</p>
+          </div>
+          <div class="proj-img-block half">
+            <img src="assets/nba-blocks.png" alt="Blocks per game">
+            <p class="proj-img-cap">Blocks — SGA consistently contributed defensively; Haliburton near zero throughout
+            </p>
+          </div>
+        </div>
+
+        <div class="detail-findings">
+          <h4>Key findings</h4>
+          <ul>
+            <li>SGA outperformed Haliburton in <strong>points, rebounds, steals, and blocks</strong> across nearly all
+              games in the series</li>
+            <li>Haliburton's <strong>3-game rolling average for points declined steadily</strong> — from ~20 early to
+              under 10 by the end</li>
+            <li>SGA's rolling average remained elevated throughout, suggesting <strong>no late-series fatigue</strong>
+            </li>
+            <li>Regular season vs playoff comparison revealed no significant injury-risk signal for either player</li>
+          </ul>
+        </div>
+
+        <div class="detail-tech">
+          <span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Plotly</span><span>Google Colab</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- ── CARBON PROJECT ── -->
+  <div class="project-card" id="card-carbon">
+    <div class="card-header" onclick="toggle('carbon')">
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="card-tag">Geospatial</span>
+          <span class="card-tag">Forecasting</span>
+          <span class="card-tag">Policy</span>
+          <span class="card-tag">QGIS</span>
+        </div>
+        <h2 class="card-title">Carbon Emissions Reduction — Mesa, AZ</h2>
+        <p class="card-desc">Forecasted emissions and temperature trends, identified key drivers of declining public transit ridership, and redesigned bus routes impacting 63,000+ residents with an estimated 8,000 tons of annual carbon reduction.</p>
+        <span class="card-date">Jan 2025 — May 2025</span>
+      </div>
+      <div class="card-right">
+        <div class="card-chevron">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 5l4 4 4-4" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card-detail">
+      <div class="card-detail-inner">
+        <div class="detail-divider"></div>
+
+        <div class="detail-stats">
+          <div class="ds-chip"><span class="ds-chip-val a">63k+</span><span class="ds-chip-lbl">residents impacted</span></div>
+          <div class="ds-chip"><span class="ds-chip-val a">8,000</span><span class="ds-chip-lbl">tonnes CO₂ saved / yr</span></div>
+          <div class="ds-chip"><span class="ds-chip-val">22k+</span><span class="ds-chip-lbl">tonnes if electric buses</span></div>
+          <div class="ds-chip"><span class="ds-chip-val">$540k</span><span class="ds-chip-lbl">estimated infrastructure cost</span></div>
+        </div>
+
+        <div class="detail-body">
+          <p>This project addressed the intersection of climate change, public transit decline, and urban planning in Mesa, AZ. All data was publicly available through the City of Mesa’s website, Valley Metro’s budget reports, and the Open-Meteo weather API.</p>
+          <p><strong>Temperature forecasting:</strong> LSTM and ARIMA models were trained on 10+ years of historical data. The optimal LSTM used 2 layers, 100 units, Adam optimizer, trained for 20 epochs, achieving MSE and RMSE both under 0.38, meaning less than 0.4°C deviation from actuals. The 30-day forecast (shown below) projects continued seasonal decline consistent with winter 2025 trends.</p>
+          <p><strong>Ridership analysis:</strong> Valley Metro data showed ridership collapsed from 283k riders in February 2020 to just 154k in April 2020 and never recovered to pre-pandemic levels. This was attributed to a combination of the pandemic, the shift to remote work, and persistently higher unemployment.</p>
+          <p><strong>Geospatial work:</strong> Using QGIS 3.4, population estimates were joined to census tract shapefiles using the GEOID key to visualize density. Tracts with no service overlap were isolated. For example, the eastern region of Mesa was heavily underserved despite high population density (dark blocks in the map below).</p>
+          <p><strong>Route design:</strong> 5 new bus routes were proposed covering underserved areas with 45 new stops, minimizing redundant coverage. A 500m walkability buffer confirmed over 63,000 residents would gain access within a 5-minute walk.</p>
+        </div>
+
+        <div class="proj-img-grid">
+          <div class="proj-img-block full">
+            <img src="assets/carbon-temp-forecast.png" alt="LSTM temperature forecast for Mesa, AZ">
+            <p class="proj-img-cap">LSTM 30-day average temperature forecast — MSE &lt; 0.38, trained on 10+ years of Open-Meteo data</p>
+          </div>
+          <div class="proj-img-block full">
+            <img src="assets/carbon-ridership-map.png" alt="Bus ridership by route and QGIS service map">
+            <p class="proj-img-cap">Left: monthly bus ridership per route showing post-pandemic decline. Right: QGIS service coverage map</p>
+          </div>
+          <div class="proj-img-block half">
+            <img src="assets/carbon-underserved.png" alt="Underserved census tracts in eastern Mesa">
+            <p class="proj-img-cap">Underserved census tracts — dark blocks show population with no transit overlap</p>
+          </div>
+          <div class="proj-img-block half">
+            <img src="assets/carbon-routes.png" alt="Proposed new bus routes">
+            <p class="proj-img-cap">5 proposed new routes (colored lines) covering gaps in eastern Mesa</p>
+          </div>
+          <div class="proj-img-block full">
+            <img src="assets/carbon-routes-zoom.png" alt="Zoomed proposed routes with walkability buffers">
+            <p class="proj-img-cap">Zoomed view of proposed routes with 500m walkability buffers and bus stop vertices</p>
+          </div>
+        </div>
+
+        <div class="detail-findings">
+          <h4>Financial &amp; environmental impact</h4>
+          <ul>
+            <li>Mesa’s transit budget allocated only <strong>$2.7M of $158M</strong> to personnel, with many pass readers non-functional</li>
+            <li>45 new bus stops at $12k each totals <strong>$540k</strong> — less than 0.15% reallocation of the city’s foreign aid budget</li>
+            <li>Assuming 15% adoption among affected residents: <strong>~8,000 tonnes CO₂ saved per year</strong> (diesel buses)</li>
+            <li>With electric buses: <strong>over 22,000 tonnes saved</strong> — equivalent to eliminating 20M miles of gas car travel or planting 400k trees</li>
+          </ul>
+        </div>
+
+        <div class="detail-tech">
+          <span>Python</span><span>QGIS 3.4</span><span>TensorFlow / LSTM</span><span>ARIMA</span>
+          <span>Pandas</span><span>Matplotlib</span><span>Open-Meteo API</span><span>Microsoft Excel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SPARKQL PROJECT ── -->
+  <div class="project-card" id="card-spark">
+    <div class="card-header" onclick="toggle('spark')">
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="card-tag">Big Data</span>
+          <span class="card-tag">SparkSQL</span>
+          <span class="card-tag">Geospatial</span>
+        </div>
+        <h2 class="card-title">Urban Mobility Hotspot Analysis</h2>
+        <p class="card-desc">Large-scale spatial queries and hotspot analysis on high-volume transit datasets using SparkSQL. Identified statistically significant passenger density clusters across urban transit networks.</p>
+        <span class="card-date">Oct 2024 — Dec 2024</span>
+      </div>
+      <div class="card-right">
+        <div class="card-chevron">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 5l4 4 4-4" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card-detail">
+      <div class="card-detail-inner">
+        <div class="detail-divider"></div>
+        <div class="detail-body">
+          <p>This project applied big data techniques to urban transit analysis — specifically using SparkSQL range joins to efficiently query millions of passenger records and identify spatial hotspots where demand was highest relative to supply.</p>
+          <p>The core challenge was performance: naive spatial joins on large datasets are prohibitively slow. Using Spark's distributed compute and optimized range join strategies, I brought query times down to a practical level while maintaining statistical rigor in the hotspot identification.</p>
+        </div>
+        <div class="detail-findings">
+          <h4>Key findings</h4>
+          <ul>
+            <li>Identified <strong>statistically significant hotspots</strong> using Getis-Ord Gi* spatial statistics</li>
+            <li>Range joins on datasets of <strong>millions of records</strong> completed in minutes on distributed compute</li>
+            <li>Hotspot clusters showed strong correlation with employment centers and transit transfer points</li>
+          </ul>
+        </div>
+        <!-- <div class="placeholder-note">
+          Hotspot maps and full analysis coming soon — share your project files to add them here.
+        </div> -->
+        <div class="detail-tech">
+          <span>SparkSQL</span><span>Apache Spark</span><span>Python</span><span>PySpark</span><span>Geospatial analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end projects-grid -->
+
+<!-- <footer class="footer">
+  Built with FastAPI + vanilla JS · Model trained on nfl-data-py · 1999–2024
+</footer> -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
